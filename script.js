@@ -1,4 +1,34 @@
 const shoppinglist = document.querySelector(".shopping-list");
+const shoppingForm = document.querySelector(".shopping-form");
+
+function handleFormSubmit(e) {
+  e.preventDefault();
+  const input2 = document.getElementById("item");
+
+  if (input2.value.trim().length === 0) {
+    alert("yeni deger gir");
+    return;
+  }
+  additem(input2);
+
+  console.log(input2.value);
+}
+
+function additem(input) {
+  const newItem = createitemlist({
+    id: getId(),
+    name: input.value,
+    completed: false,
+  });
+
+  shoppinglist.appendChild(newItem);
+}
+
+function getId() {
+  return Date.now().toString();
+}
+
+shoppingForm.addEventListener("submit", handleFormSubmit);
 
 function loaditems() {
   const items = [
@@ -46,9 +76,3 @@ function createitemlist(item) {
 
   return li;
 }
-
-//  <li class="border rounded p-3 mb-1">
-//           <input type="checkbox" class="form-check-input" />
-//           <div class="item-name">item</div>
-//           <i class="fs-3 bi bi-x text-danger delete-icon"></i>
-//         </li>
